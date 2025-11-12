@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.ltm3_8_2.client.LoginController" style="-fx-background-color: #f5f5f5;">
+   <children>
+      <!-- Login Pane -->
+      <AnchorPane fx:id="DN_Pane" prefHeight="700.0" prefWidth="400.0" visible="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" style="-fx-background-color: #ffffff;">
+         <children>
+            <VBox alignment="CENTER" spacing="20.0" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="30.0" AnchorPane.rightAnchor="30.0" AnchorPane.topAnchor="50.0">
+               <children>
+                  <!-- Form đăng nhập -->
+                  <VBox fx:id="loginFormVBox" spacing="20.0">
+                     <children>
+                        <Label text="ĐĂNG NHẬP" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                        
+                        <VBox spacing="5.0">
+                           <Label text="Chọn Server:" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;" />
+                           <ComboBox fx:id="serverSelector" prefWidth="340.0" />
+                        </VBox>
+                        
+                        <VBox spacing="5.0">
+                           <Label text="Email hoặc số điện thoại" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;" />
+                           <TextField fx:id="inforField1" prefHeight="40.0" prefWidth="340.0" promptText="Nhập email hoặc SDT" style="-fx-font-size: 14px;" />
+                        </VBox>
+                        
+                        <VBox spacing="5.0">
+                           <Label text="Mật khẩu" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;" />
+                           <PasswordField fx:id="passField1" prefHeight="40.0" prefWidth="340.0" promptText="Nhập mật khẩu" style="-fx-font-size: 14px;" />
+                        </VBox>
+                        
+                        <Button fx:id="LoginBtn" mnemonicParsing="false" prefHeight="45.0" prefWidth="340.0" text="Đăng nhập" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 5;" onAction="#handleLogin" />
+                        
+                        <HBox alignment="CENTER" spacing="5.0">
+                           <Label text="Chưa có tài khoản?" style="-fx-text-fill: #7f8c8d;" />
+                           <Button fx:id="dkBtn1" mnemonicParsing="false" text="Đăng ký" style="-fx-background-color: transparent; -fx-text-fill: #3498db; -fx-underline: true;" onAction="#switchToRegister" />
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Balance Label -->
+                  <Label fx:id="balanceLabel" text="Balance: 0 VND" visible="false" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #27ae60; -fx-padding: 10;" />
+                  
+                  <!-- Transaction Buttons -->
+                  <VBox fx:id="transactionVBox" spacing="10.0" visible="false">
+                     <Button fx:id="depositBtn" mnemonicParsing="false" prefHeight="40.0" prefWidth="340.0" text="Nạp tiền" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 5;" onAction="#handleDeposit" />
+                     <Button fx:id="withdrawBtn" mnemonicParsing="false" prefHeight="40.0" prefWidth="340.0" text="Rút tiền" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 5;" onAction="#handleWithdraw" />
+                     <Button fx:id="transferBtn" mnemonicParsing="false" prefHeight="40.0" prefWidth="340.0" text="Chuyển tiền" style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 5;" onAction="#handleTransfer" />
+                     
+                     <VBox spacing="5.0">
+                        <Label text="Số tiền" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;" />
+                        <TextField fx:id="amountField" prefHeight="35.0" prefWidth="340.0" promptText="Nhập số tiền (VND)" style="-fx-font-size: 14px;" />
+                     </VBox>
+                     
+                     <VBox spacing="5.0">
+                        <Label text="SDT người nhận (tự động tìm ở server khác nếu cần)" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;" />
+                        <TextField fx:id="toSdtField" prefHeight="35.0" prefWidth="340.0" promptText="Nhập SDT người nhận" style="-fx-font-size: 14px;" />
+                     </VBox>
+                     
+                     <Button fx:id="logoutBtn" mnemonicParsing="false" prefHeight="40.0" prefWidth="340.0" text="Đăng xuất" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 5;" onAction="#handleLogout" />
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+      
+      <!-- Register Pane -->
+      <AnchorPane fx:id="DK_Pane" prefHeight="700.0" prefWidth="400.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" style="-fx-background-color: #ffffff;">
+         <children>
+            <VBox alignment="CENTER" spacing="20.0" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="30.0" AnchorPane.rightAnchor="30.0" AnchorPane.topAnchor="50.0">
+               <children>
+                  <Label text="ĐĂNG KÝ" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                  
+                  <VBox spacing="5.0">
+                     <Label text="Email" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;" />
+                     <TextField fx:id="emailField0" prefHeight="40.0" prefWidth="340.0" promptText="Nhập email" style="-fx-font-size: 14px;" />
+                  </VBox>
+                  
+                  <VBox spacing="5.0">
+                     <Label text="Số điện thoại" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;" />
+                     <TextField fx:id="sdtField0" prefHeight="40.0" prefWidth="340.0" promptText="Nhập số điện thoại" style="-fx-font-size: 14px;" />
+                  </VBox>
+                  
+                  <VBox spacing="5.0">
+                     <Label text="Mật khẩu" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;" />
+                     <PasswordField fx:id="passField0" prefHeight="40.0" prefWidth="340.0" promptText="Nhập mật khẩu" style="-fx-font-size: 14px;" />
+                  </VBox>
+                  
+                  <Button fx:id="dkBtn0" mnemonicParsing="false" prefHeight="45.0" prefWidth="340.0" text="Đăng ký" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 5;" onAction="#handleRegister" />
+                  
+                  <HBox alignment="CENTER" spacing="5.0">
+                     <Label text="Đã có tài khoản?" style="-fx-text-fill: #7f8c8d;" />
+                     <Button fx:id="dnBtn0" mnemonicParsing="false" text="Đăng nhập" style="-fx-background-color: transparent; -fx-text-fill: #3498db; -fx-underline: true;" onAction="#switchToLogin" />
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>
